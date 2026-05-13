@@ -1,0 +1,88 @@
+# VISTA complete reproduction dependencies.
+#
+# Python:
+#   Exact manuscript environment: Python 3.9/3.10 + PyTorch 1.12.0 + CUDA 11.6.
+#   General use: Python 3.9-3.11 with a compatible PyTorch wheel.
+#
+# CUDA note:
+#   PyTorch CUDA wheels are platform-specific and should be installed following
+#   the official PyTorch selector. For the manuscript setting, install the CUDA
+#   11.6 wheel before or with this file, for example:
+#     pip install torch==1.12.0+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
+#   CPU-only environments may install the default PyPI torch wheel instead.
+
+# ---------------------------------------------------------------------------
+# Core model / training / evaluation
+# ---------------------------------------------------------------------------
+
+# Deep-learning runtime used by all VISTA model, loss, training, and evaluation
+# modules. Keep the lower bound at the manuscript version.
+torch>=1.12.0,<3.0
+
+# Numerical arrays, .npz/.csv loading, normalization, adjacency construction,
+# metrics, and synthetic smoke tests. numpy<2 keeps compatibility with older
+# PyTorch 1.12-style environments.
+numpy>=1.21.0,<2.0
+
+# YAML configuration parsing and result YAML writing in scripts/train.py and
+# scripts/evaluate.py.
+PyYAML>=6.0,<7.0
+
+# Scientific utilities expected in a complete traffic-forecasting release:
+# sparse matrices, distances, statistics, and interpolation helpers.
+scipy>=1.7.0,<2.0
+
+# Common preprocessing and metric utilities for reproducible experiment scripts,
+# even though the current minimal VISTA metric implementation is handwritten.
+scikit-learn>=1.0.0,<2.0
+
+# Progress bars for complete training/evaluation sweeps and multi-seed scripts.
+tqdm>=4.62.0,<5.0
+
+# Experiment logging for complete training runs.
+tensorboard>=2.8.0,<3.0
+
+# ---------------------------------------------------------------------------
+# Data formats and graph/spatial preprocessing
+# ---------------------------------------------------------------------------
+
+# DataFrame-based CSV/table processing used by the supplied figure/evaluation
+# scripts in ../VISTA_Logs_CSV and useful for aggregating multi-seed results.
+pandas>=1.3.0,<3.0
+
+# HDF5 dataset support, commonly used by traffic forecasting releases in
+# addition to .npz files.
+h5py>=3.6.0,<4.0
+tables>=3.7.0,<4.0
+
+# Graph construction/inspection utilities for road-network and proximity graphs.
+networkx>=2.6.0,<4.0
+
+# Geographic distance support for NYC-style proximity graphs such as the 2 km
+# threshold described in the manuscript.
+geopy>=2.2.0,<3.0
+
+# ---------------------------------------------------------------------------
+# Figures and result visualization
+# ---------------------------------------------------------------------------
+
+# Required by ../VISTA_Logs_CSV/plot_from_csv.py for reproducing paper figures.
+matplotlib>=3.5.0,<4.0
+
+# Optional but standard for publication-quality statistical plots and palettes.
+seaborn>=0.11.0,<1.0
+
+# ---------------------------------------------------------------------------
+# Testing / development quality
+# ---------------------------------------------------------------------------
+
+# Test runner for tests/test_model.py. The smoke test can also be run directly
+# with `python tests/test_model.py`, but pytest is the standard CI entry point.
+pytest>=7.0,<9.0
+
+# Coverage reporting for a complete code release.
+pytest-cov>=4.0.0,<6.0
+
+# Lightweight formatting/linting tools for reproducible submitted code.
+black>=22.0,<25.0
+ruff>=0.1.0,<1.0
